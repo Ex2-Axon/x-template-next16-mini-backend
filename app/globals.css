@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* ===== THEME CONFIGURATION (matches config.ts) ===== */
+
+/* Dark Mode (Default) */
+:root {
+  --background: #070b14;
+  --foreground: #e9f8ff;
+  --surface: rgba(15, 23, 42, 0.9);
+  --border: rgba(110, 231, 255, 0.14);
+  --primary: #00ffd1;
+  --secondary: #ff007a;
+  --muted: #97a8c4;
+  --accent: #b8860b;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-primary-rgb: 0 255 209;
+  --color-secondary-rgb: 255 0 122;
+}
+
+/* Light Mode */
+.light {
+  --background: #ffffff;
+  --foreground: #070b14;
+  --surface: rgba(248, 250, 252, 0.9);
+  --border: rgba(15, 23, 42, 0.14);
+  --primary: #00c4a0;
+  --secondary: #d6006d;
+  --muted: #64748b;
+  --accent: #f59e0b;
+  --color-primary-rgb: 0 196 160;
+  --color-secondary-rgb: 214 0 109;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(var(--color-secondary-rgb), 0.14), transparent 32%),
+    radial-gradient(circle at 80% 20%, rgba(var(--color-primary-rgb), 0.1), transparent 28%);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.hero-backdrop {
+  background: radial-gradient(circle at top, rgba(var(--color-primary-rgb), 0.18), transparent 38%);
+}
+
+.glass-panel {
+  @apply rounded-3xl border border-border bg-surface/80 backdrop-blur-xl shadow-[0_40px_120px_-55px_rgba(0,255,209,0.24)];
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.35s ease-out both;
+}
+
+.animate-fade-in-down {
+  animation: fade-in-down 0.35s ease-out both;
+}
