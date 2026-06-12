@@ -8,7 +8,7 @@ const browser = await puppeteer.launch({
 const page = await browser.newPage();
 await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1.5 });
 
-await page.goto('http://localhost:8775', { waitUntil: 'networkidle0', timeout: 30000 });
+await page.goto('http://localhost:3000', { waitUntil: 'networkidle0', timeout: 30000 });
 
 // Wait for animations and resources to settle
 await new Promise(r => setTimeout(r, 2000));
